@@ -20,8 +20,17 @@ namespace GorevTakip.Konsol
                 // Bazı terminaller kodlama değişimine izin vermeyebilir.
             }
 
-            Proje proje = new Proje("KampusHub Mobil");
-            proje.OrnekVerileriYukle();
+            VeriDeposu depo = new VeriDeposu();
+            Proje proje = depo.YukleVeyaVarsayilanOlustur(out string? yuklemeUyarisi);
+
+            if (!string.IsNullOrWhiteSpace(yuklemeUyarisi))
+            {
+                Console.WriteLine($"Uyarı: {yuklemeUyarisi}");
+            }
+            else
+            {
+                Console.WriteLine($"Veri dosyası: {depo.DosyaYolu}");
+            }
 
             bool devam = true;
             while (devam)
@@ -42,9 +51,11 @@ namespace GorevTakip.Konsol
                     {
                         case "1":
                             CalisanEkleEkrani(proje);
+                            depo.Kaydet(proje);
                             break;
                         case "2":
                             IsKalemiEkleEkrani(proje);
+                            depo.Kaydet(proje);
                             break;
                         case "3":
                             TumunuListeleEkrani(proje);
@@ -54,16 +65,19 @@ namespace GorevTakip.Konsol
                             break;
                         case "5":
                             IsAtaEkrani(proje);
+                            depo.Kaydet(proje);
                             break;
                         case "6":
                             IsTamamlaEkrani(proje);
+                            depo.Kaydet(proje);
                             break;
                         case "7":
                             GecikenlerRaporuEkrani(proje);
                             break;
                         case "0":
+                            depo.Kaydet(proje);
                             devam = false;
-                            Console.WriteLine("Uygulamadan çıkılıyor...");
+                            Console.WriteLine("Veriler kaydedildi. Uygulamadan çıkılıyor...");
                             break;
                         default:
                             Console.WriteLine("Uyarı: Geçersiz menü seçimi. Lütfen 0 ile 7 arasında bir değer giriniz.");
