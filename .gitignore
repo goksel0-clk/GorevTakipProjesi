@@ -1,0 +1,26 @@
+# Derleme çıktıları
+bin/
+obj/
+out/
+
+# Visual Studio / IDE dosyaları
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+
+# Test ve log dosyaları
+TestResults/
+*.log
+
+# Uygulama veri dosyaları
+veri.json
+data/
+
+# İşletim sistemi geçici dosyaları
+Thumbs.db
+.DS_Store
