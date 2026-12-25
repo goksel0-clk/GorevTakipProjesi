@@ -28,7 +28,15 @@ namespace GorevTakip.Core.Modeller
         public Arastirma(string baslik, string aciklama, string konu, DateTime? olusturmaTarihi = null)
             : base(baslik, aciklama, olusturmaTarihi)
         {
-            Konu = konu;
+            try
+            {
+                Konu = konu;
+            }
+            catch
+            {
+                SonIdGeriAl();
+                throw;
+            }
         }
 
         internal Arastirma(int id, string baslik, string aciklama, DateTime olusturmaTarihi, IsDurumu durum, string konu)

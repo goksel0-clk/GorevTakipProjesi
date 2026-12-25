@@ -47,7 +47,15 @@ namespace GorevTakip.Core.Modeller
         public Gorev(string baslik, string aciklama, int oncelik, DateTime? olusturmaTarihi = null)
             : base(baslik, aciklama, olusturmaTarihi)
         {
-            Oncelik = oncelik;
+            try
+            {
+                Oncelik = oncelik;
+            }
+            catch
+            {
+                SonIdGeriAl();
+                throw;
+            }
         }
 
         internal Gorev(int id, string baslik, string aciklama, DateTime olusturmaTarihi, IsDurumu durum, int oncelik)
