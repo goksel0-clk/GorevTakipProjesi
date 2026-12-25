@@ -241,6 +241,11 @@ namespace GorevTakip.Konsol
         private static void IsAtaEkrani(Proje proje)
         {
             Console.WriteLine("--- İş Ata ---");
+            AtanabilirIsleriOzetle(proje);
+            Console.WriteLine();
+            CalisanlariOzetle(proje);
+            Console.WriteLine();
+
             int isId = SayiOku("İş Kalemi Id: ");
             int calisanId = SayiOku("Çalışan Id: ");
 
@@ -252,10 +257,73 @@ namespace GorevTakip.Konsol
         private static void IsTamamlaEkrani(Proje proje)
         {
             Console.WriteLine("--- İş Tamamla ---");
+            DevamEdenIsleriOzetle(proje);
+            Console.WriteLine();
+
             int isId = SayiOku("Tamamlanacak İş Kalemi Id: ");
 
             proje.Tamamla(isId);
             Console.WriteLine($"Başarılı: #{isId} numaralı iş tamamlandı olarak işaretlendi.");
+        }
+
+        private static void AtanabilirIsleriOzetle(Proje proje)
+        {
+            Console.WriteLine("Atanabilir İşler:");
+            int sayac = 0;
+
+            foreach (IsKalemi isKalemi in proje.IsKalemleri)
+            {
+                if (isKalemi.Durum != IsDurumu.Tamamlandi)
+                {
+                    string atanan = isKalemi.AtananCalisan != null ? isKalemi.AtananCalisan.AdSoyad : "Atanmadı";
+                    Console.WriteLine($"  #{isKalemi.Id} [{isKalemi.TurAdi}] {isKalemi.Baslik} (Durum: {isKalemi.Durum}, Atanan: {atanan})");
+                    sayac++;
+                }
+            }
+
+            if (sayac == 0)
+            {
+                Console.WriteLine("  (Atanabilir iş bulunmamaktadır.)");
+            }
+        }
+
+        private static void CalisanlariOzetle(Proje proje)
+        {
+            Console.WriteLine("Çalışanlar:");
+
+            if (proje.Calisanlar.Count == 0)
+            {
+                Console.WriteLine("  (Kayıtlı çalışan bulunmamaktadır.)");
+                return;
+            }
+
+            foreach (Calisan calisan in proje.Calisanlar)
+            {
+                Console.WriteLine(
+                    $"  #{calisan.Id} {calisan.AdSoyad} ({calisan.Unvan}) " +
+                    $"[Aktif: {calisan.TamamlanmamisIsSayisi()}/{Proje.MaksimumAktifIsSayisi}]");
+            }
+        }
+
+        private static void DevamEdenIsleriOzetle(Proje proje)
+        {
+            Console.WriteLine("Devam Eden İşler:");
+            int sayac = 0;
+
+            foreach (IsKalemi isKalemi in proje.IsKalemleri)
+            {
+                if (isKalemi.Durum == IsDurumu.DevamEdiyor)
+                {
+                    string atanan = isKalemi.AtananCalisan != null ? isKalemi.AtananCalisan.AdSoyad : "Atanmadı";
+                    Console.WriteLine($"  #{isKalemi.Id} [{isKalemi.TurAdi}] {isKalemi.Baslik} (Atanan: {atanan})");
+                    sayac++;
+                }
+            }
+
+            if (sayac == 0)
+            {
+                Console.WriteLine("  (Şu an devam eden iş bulunmamaktadır.)");
+            }
         }
 
         private static void GecikenlerRaporuEkrani(Proje proje)
