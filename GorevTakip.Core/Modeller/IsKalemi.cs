@@ -115,6 +115,14 @@ namespace GorevTakip.Core.Modeller
             _sonId = 0;
         }
 
+        protected static void SonIdGeriAl()
+        {
+            if (_sonId > 0)
+            {
+                _sonId--;
+            }
+        }
+
         public virtual bool Eslesir(string metin)
         {
             if (string.IsNullOrWhiteSpace(metin))
