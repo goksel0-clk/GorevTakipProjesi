@@ -27,6 +27,10 @@ Proje bireysel olarak geliştirilmiş olup tüm katmanlar ayrı feature branch v
 | 6 | `feat/json-kalicilik` | `VeriDeposu` ile polimorfik JSON kaydetme/yükleme ve ID sayacı senkronizasyonu | Göksel Çolak (`goksel0-clk`) |
 | 7 | `feat/masaustu-arayuz` | `GorevTakip.Masaustu` 4 sekmeli WinForms arayüzü (ortak `Core` ve `veri.json`) | Göksel Çolak (`goksel0-clk`) |
 | 8 | `docs/readme-ve-sunum` | Kapsamlı `README.md`, final derleme ve depo temizlik doğrulaması | Göksel Çolak (`goksel0-clk`) |
+| 9 | `fix/hatali-kayitta-id-artisi` | Hatalı `Gorev`/`Arastirma` oluşturmada ID sayacının geri alınması (`SonIdGeriAl`) | Göksel Çolak (`goksel0-clk`) |
+| 10 | `feat/konsol-id-ozeti` | Konsol atama ve tamamlama ekranlarına kısa ID özet listelerinin eklenmesi | Göksel Çolak (`goksel0-clk`) |
+| 11 | `feat/masaustu-tur-durum-filtresi` | WinForms `İş Kalemleri` sekmesine canlı Tür/Durum/Gecikenler filtresi eklenmesi | Göksel Çolak (`goksel0-clk`) |
+| 12 | `docs/readme-final-guncelleme` | Son iyileştirmelerin `README.md` dosyasına işlenmesi ve final kontrol | Göksel Çolak (`goksel0-clk`) |
 
 ---
 
@@ -91,7 +95,7 @@ Tüm doğrulama ve iş kuralları ihlallerinde `GecersizIslemException` fırlat�
 
 - Çalışan adı/ünvanı, proje adı, iş kalemi başlığı ve araştırma konusu boş olamaz.
 - Görev önceliği yalnızca `1`, `2` veya `3` olabilir.
-- Her `Calisan` ve `IsKalemi` nesnesine sınıf içi `static` sayaç ile benzersiz `Id` atanır.
+- Her `Calisan` ve `IsKalemi` nesnesine sınıf içi `static` sayaç ile benzersiz `Id` atanır. Geçersiz öncelikli `Gorev` veya boş konulu `Arastirma` oluşturma denemelerinde `SonIdGeriAl()` ile sayaç geri alınır, ID boşluğu oluşmaz.
 - `Calisan.AtananIsler` dışarıya yalnızca okunur (`IReadOnlyList`) olarak açılır.
 - İş atandığında durum `DevamEdiyor`, tamamlandığında `Tamamlandi` olur.
 - Tamamlanmış bir iş yeniden atanamaz; atanmamış bir iş tamamlanamaz; zaten tamamlanmış bir iş tekrar tamamlanamaz.
@@ -102,9 +106,10 @@ Tüm doğrulama ve iş kuralları ihlallerinde `GecersizIslemException` fırlat�
 
 ## Ek Özellikler
 
-- **WinForms Grafik Arayüzü (+10):** `GorevTakip.Masaustu` projesi aynı `GorevTakip.Core` sınıflarını kullanır. 5 canlı özet kartı ve 4 sekmeden (`İş Kalemleri`, `Çalışanlar`, `Gecikenler Raporu`, `Arama`) oluşur; geciken satırlar kırmızı, tamamlanan satırlar yeşil vurgulanır.
+- **WinForms Grafik Arayüzü (+10):** `GorevTakip.Masaustu` projesi aynı `GorevTakip.Core` sınıflarını kullanır. 5 canlı özet kartı ve 4 sekmeden (`İş Kalemleri`, `Çalışanlar`, `Gecikenler Raporu`, `Arama`) oluşur; `İş Kalemleri` sekmesinde canlı **Tür / Durum / Gecikenler filtresi** (`Temizle` butonu ve `Gösterilen: X / Y` sayacı) bulunur, geciken satırlar kırmızı, tamamlanan satırlar yeşil vurgulanır.
+- **Konsol Kullanılabilirlik İyileştirmesi:** `5. İş ata` ve `6. İş tamamla` ekranlarında kullanıcının ID'leri ezberlememesi için mevcut iş ve çalışanların kısa ID özet listeleri gösterilir.
 - **JSON Kalıcılık (+5):** `VeriDeposu` verileri `data/veri.json` dosyasına okunaklı Türkçe karakterlerle ve string enum değerleriyle kaydeder; ilk açılışta dosya yoksa örnek verileri oluşturur. Konsol ve WinForms aynı dosyayı paylaştığı için konsolda eklenen kayıt WinForms'ta **`JSON'dan Yenile`** butonuyla anında görülebilir.
-- **GitHub Branch + Pull Request (+5):** Her faz ayrı bir feature branch üzerinde geliştirilip Pull Request ile `main` dalına birleştirilmiştir.
+- **GitHub Branch + Pull Request + Issues (+5):** Her faz ve iyileştirme ayrı bir feature/fix branch üzerinde geliştirilip Issue bağlantılı Pull Request ile `main` dalına birleştirilmiştir.
 
 ---
 
