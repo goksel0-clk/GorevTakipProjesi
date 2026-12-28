@@ -21,6 +21,9 @@ namespace GorevTakip.Masaustu
         private Label _lblKartGeciken = null!;
 
         // Sekme 1: İş Kalemleri
+        private ComboBox _cmbFiltreTur = null!;
+        private ComboBox _cmbFiltreDurum = null!;
+        private Label _lblFiltreOzet = null!;
         private DataGridView _dgvIsler = null!;
         private Label _lblSeciliIsOzet = null!;
         private ComboBox _cmbAtanacakCalisan = null!;
@@ -252,16 +255,97 @@ namespace GorevTakip.Masaustu
             duzen.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 68));
             duzen.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32));
 
-            // Sol taraf: İş tablosu + ToString() özet çubuğu
+            // Sol taraf: Filtre çubuğu + İş tablosu + ToString() özet çubuğu
             TableLayoutPanel solDuzen = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
-                RowCount = 2,
+                RowCount = 3,
                 Padding = new Padding(0, 0, 8, 0)
             };
+            solDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
             solDuzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             solDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
+
+            FlowLayoutPanel filtreCubugu = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                WrapContents = false,
+                BackColor = Color.FromArgb(248, 250, 252),
+                BorderStyle = BorderStyle.FixedSingle,
+                Padding = new Padding(6, 6, 6, 4),
+                Margin = new Padding(0, 0, 0, 4)
+            };
+
+            Label lblTurFiltre = new Label
+            {
+                Text = "Tür:",
+                AutoSize = true,
+                Margin = new Padding(2, 5, 4, 0),
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(51, 65, 85)
+            };
+
+            _cmbFiltreTur = new ComboBox
+            {
+                Width = 112,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Margin = new Padding(0, 1, 10, 0)
+            };
+            _cmbFiltreTur.Items.AddRange(new object[] { "Tümü", "Görev", "Hata Kaydı", "Araştırma" });
+            _cmbFiltreTur.SelectedIndex = 0;
+
+            Label lblDurumFiltre = new Label
+            {
+                Text = "Durum:",
+                AutoSize = true,
+                Margin = new Padding(2, 5, 4, 0),
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(51, 65, 85)
+            };
+
+            _cmbFiltreDurum = new ComboBox
+            {
+                Width = 118,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Margin = new Padding(0, 1, 10, 0)
+            };
+            _cmbFiltreDurum.Items.AddRange(new object[] { "Tümü", "Yapilacak", "DevamEdiyor", "Tamamlandi", "Gecikenler" });
+            _cmbFiltreDurum.SelectedIndex = 0;
+
+            _cmbFiltreTur.SelectedIndexChanged += (s, e) => IsTablosunuGuncelle();
+            _cmbFiltreDurum.SelectedIndexChanged += (s, e) => IsTablosunuGuncelle();
+
+            Button btnFiltreTemizle = new Button
+            {
+                Text = "Temizle",
+                Width = 82,
+                Height = 26,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(100, 116, 139),
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                Cursor = Cursors.Hand,
+                Margin = new Padding(0, 1, 12, 0)
+            };
+            btnFiltreTemizle.FlatAppearance.BorderSize = 0;
+            btnFiltreTemizle.Click += BtnFiltreTemizle_Click;
+
+            _lblFiltreOzet = new Label
+            {
+                AutoSize = true,
+                Margin = new Padding(0, 5, 0, 0),
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(71, 85, 105),
+                Text = "Gösterilen: 0 / 0"
+            };
+
+            filtreCubugu.Controls.Add(lblTurFiltre);
+            filtreCubugu.Controls.Add(_cmbFiltreTur);
+            filtreCubugu.Controls.Add(lblDurumFiltre);
+            filtreCubugu.Controls.Add(_cmbFiltreDurum);
+            filtreCubugu.Controls.Add(btnFiltreTemizle);
+            filtreCubugu.Controls.Add(_lblFiltreOzet);
 
             _dgvIsler = TabloOlustur();
             _dgvIsler.Columns.Add("Id", "ID");
@@ -293,8 +377,9 @@ namespace GorevTakip.Masaustu
                 Text = "Detayını görmek için tablodan bir iş kalemi seçin."
             };
 
-            solDuzen.Controls.Add(_dgvIsler, 0, 0);
-            solDuzen.Controls.Add(_lblSeciliIsOzet, 0, 1);
+            solDuzen.Controls.Add(filtreCubugu, 0, 0);
+            solDuzen.Controls.Add(_dgvIsler, 0, 1);
+            solDuzen.Controls.Add(_lblSeciliIsOzet, 0, 2);
 
             // Sağ taraf: Seçili İş İşlemleri + Yeni İş Kalemi Ekle
             TableLayoutPanel sagDuzen = new TableLayoutPanel
@@ -702,42 +787,7 @@ namespace GorevTakip.Masaustu
             _lblKartGeciken.Text = gecikenler.Count.ToString();
 
             // İş kalemleri tablosu
-            _dgvIsler.Rows.Clear();
-            foreach (IsKalemi isKalemi in _proje.IsKalemleri)
-            {
-                string detay = isKalemi switch
-                {
-                    Gorev g => $"Öncelik: {g.OncelikMetni}",
-                    HataKaydi h => h.KritikMi ? "Kritik: Evet" : "Kritik: Hayır",
-                    Arastirma a => $"Konu: {a.Konu}",
-                    _ => string.Empty
-                };
-
-                string atanan = isKalemi.AtananCalisan != null ? isKalemi.AtananCalisan.AdSoyad : "Atanmadı";
-                string gecikme = isKalemi.GeciktiMi() ? $"{isKalemi.GecikenGunSayisi()} gün" : "-";
-
-                int satirNo = _dgvIsler.Rows.Add(
-                    isKalemi.Id,
-                    isKalemi.TurAdi,
-                    isKalemi.Baslik,
-                    detay,
-                    isKalemi.Durum.ToString(),
-                    isKalemi.SonTarih.ToString("dd.MM.yyyy"),
-                    atanan,
-                    gecikme);
-
-                DataGridViewRow satir = _dgvIsler.Rows[satirNo];
-                satir.Tag = isKalemi;
-
-                if (isKalemi.GeciktiMi())
-                {
-                    satir.DefaultCellStyle.BackColor = Color.FromArgb(254, 226, 226);
-                }
-                else if (isKalemi.Durum == IsDurumu.Tamamlandi)
-                {
-                    satir.DefaultCellStyle.BackColor = Color.FromArgb(220, 252, 231);
-                }
-            }
+            IsTablosunuGuncelle();
 
             // Atanacak çalışan ComboBox
             int? oncekiCalisanId = (_cmbAtanacakCalisan.SelectedItem as CalisanSecimOgesi)?.Id;
@@ -771,7 +821,6 @@ namespace GorevTakip.Masaustu
             }
 
             SeciliCalisanIsleriniGuncelle();
-            SeciliIsOzetiniGuncelle();
 
             // Gecikenler raporu tablosu
             _dgvGecikenler.Rows.Clear();
@@ -792,6 +841,85 @@ namespace GorevTakip.Masaustu
                     isKalemi.Durum.ToString());
                 _dgvGecikenler.Rows[satirNo].DefaultCellStyle.BackColor = Color.FromArgb(254, 226, 226);
             }
+        }
+
+        private void IsTablosunuGuncelle()
+        {
+            string seciliTur = _cmbFiltreTur.SelectedItem?.ToString() ?? "Tümü";
+            string seciliDurum = _cmbFiltreDurum.SelectedItem?.ToString() ?? "Tümü";
+            int gosterilen = 0;
+
+            _dgvIsler.Rows.Clear();
+
+            foreach (IsKalemi isKalemi in _proje.IsKalemleri)
+            {
+                if (seciliTur != "Tümü" && isKalemi.TurAdi != seciliTur)
+                {
+                    continue;
+                }
+
+                if (seciliDurum == "Gecikenler")
+                {
+                    if (!isKalemi.GeciktiMi())
+                    {
+                        continue;
+                    }
+                }
+                else if (seciliDurum != "Tümü" && isKalemi.Durum.ToString() != seciliDurum)
+                {
+                    continue;
+                }
+
+                string detay = string.Empty;
+                if (isKalemi is Gorev g)
+                {
+                    detay = $"Öncelik: {g.OncelikMetni}";
+                }
+                else if (isKalemi is HataKaydi h)
+                {
+                    detay = h.KritikMi ? "Kritik: Evet" : "Kritik: Hayır";
+                }
+                else if (isKalemi is Arastirma a)
+                {
+                    detay = $"Konu: {a.Konu}";
+                }
+
+                string atanan = isKalemi.AtananCalisan != null ? isKalemi.AtananCalisan.AdSoyad : "Atanmadı";
+                string gecikme = isKalemi.GeciktiMi() ? $"{isKalemi.GecikenGunSayisi()} gün" : "-";
+
+                int satirNo = _dgvIsler.Rows.Add(
+                    isKalemi.Id,
+                    isKalemi.TurAdi,
+                    isKalemi.Baslik,
+                    detay,
+                    isKalemi.Durum.ToString(),
+                    isKalemi.SonTarih.ToString("dd.MM.yyyy"),
+                    atanan,
+                    gecikme);
+
+                DataGridViewRow satir = _dgvIsler.Rows[satirNo];
+                satir.Tag = isKalemi;
+
+                if (isKalemi.GeciktiMi())
+                {
+                    satir.DefaultCellStyle.BackColor = Color.FromArgb(254, 226, 226);
+                }
+                else if (isKalemi.Durum == IsDurumu.Tamamlandi)
+                {
+                    satir.DefaultCellStyle.BackColor = Color.FromArgb(220, 252, 231);
+                }
+
+                gosterilen++;
+            }
+
+            _lblFiltreOzet.Text = $"Gösterilen: {gosterilen} / {_proje.IsKalemleri.Count}";
+            SeciliIsOzetiniGuncelle();
+        }
+
+        private void BtnFiltreTemizle_Click(object? sender, EventArgs e)
+        {
+            _cmbFiltreTur.SelectedIndex = 0;
+            _cmbFiltreDurum.SelectedIndex = 0;
         }
 
         private void SeciliIsOzetiniGuncelle()
