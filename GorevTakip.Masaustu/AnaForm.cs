@@ -66,9 +66,10 @@ namespace GorevTakip.Masaustu
 
         private void ArayuzuOlustur()
         {
+            AutoScaleMode = AutoScaleMode.Dpi;
             Text = $"{_proje.Ad} — Görev ve Proje Takip Sistemi";
-            Size = new Size(1180, 740);
-            MinimumSize = new Size(960, 620);
+            Size = new Size(1380, 840);
+            MinimumSize = new Size(1020, 680);
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Segoe UI", 9.5F);
             BackColor = Color.FromArgb(241, 245, 249);
@@ -81,8 +82,8 @@ namespace GorevTakip.Masaustu
                 Padding = new Padding(0),
                 Margin = new Padding(0)
             };
-            anaDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 66));
-            anaDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 84));
+            anaDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            anaDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             anaDuzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             anaDuzen.Controls.Add(UstBaslikPaneliniOlustur(), 0, 0);
@@ -120,7 +121,9 @@ namespace GorevTakip.Masaustu
         {
             Panel ustPanel = new Panel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 BackColor = Color.FromArgb(30, 41, 59),
                 Padding = new Padding(16, 10, 16, 10),
                 Margin = new Padding(0)
@@ -128,21 +131,35 @@ namespace GorevTakip.Masaustu
 
             TableLayoutPanel duzen = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 2,
-                RowCount = 1
+                RowCount = 1,
+                Margin = new Padding(0)
             };
-            duzen.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 80));
-            duzen.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+            duzen.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            duzen.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
-            Panel solPanel = new Panel { Dock = DockStyle.Fill };
+            TableLayoutPanel solDuzen = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = new Padding(0, 0, 16, 0)
+            };
+            solDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            solDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+
             _lblBaslik = new Label
             {
                 Text = $"{_proje.Ad} — Görev ve Proje Takip Sistemi",
                 ForeColor = Color.White,
-                Font = new Font("Segoe UI", 13.5F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 13F, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(0, 2)
+                Margin = new Padding(0, 0, 0, 2)
             };
             _lblVeriYolu = new Label
             {
@@ -150,31 +167,31 @@ namespace GorevTakip.Masaustu
                 ForeColor = Color.FromArgb(203, 213, 225),
                 Font = new Font("Segoe UI", 8.2F),
                 AutoSize = true,
-                Location = new Point(1, 29)
+                Margin = new Padding(0)
             };
-            solPanel.Controls.Add(_lblBaslik);
-            solPanel.Controls.Add(_lblVeriYolu);
+            solDuzen.Controls.Add(_lblBaslik, 0, 0);
+            solDuzen.Controls.Add(_lblVeriYolu, 0, 1);
 
             Button btnYenile = new Button
             {
                 Text = "JSON'dan Yenile",
-                Dock = DockStyle.Right,
-                Width = 148,
-                Height = 36,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                MinimumSize = new Size(145, 36),
+                Padding = new Padding(14, 7, 14, 7),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.FromArgb(51, 65, 85),
                 ForeColor = Color.White,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 Cursor = Cursors.Hand,
-                Margin = new Padding(0, 4, 0, 4)
+                Anchor = AnchorStyles.Right,
+                Margin = new Padding(0)
             };
             btnYenile.FlatAppearance.BorderColor = Color.FromArgb(100, 116, 139);
             btnYenile.Click += BtnYenile_Click;
 
-            Panel sagPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 4, 0, 4) };
-            sagPanel.Controls.Add(btnYenile);
-
-            duzen.Controls.Add(solPanel, 0, 0);
-            duzen.Controls.Add(sagPanel, 1, 0);
+            duzen.Controls.Add(solDuzen, 0, 0);
+            duzen.Controls.Add(btnYenile, 1, 0);
             ustPanel.Controls.Add(duzen);
             return ustPanel;
         }
@@ -183,16 +200,20 @@ namespace GorevTakip.Masaustu
         {
             TableLayoutPanel kartPaneli = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 5,
                 RowCount = 1,
-                Padding = new Padding(12, 8, 12, 4)
+                Padding = new Padding(12, 8, 12, 4),
+                Margin = new Padding(0)
             };
 
             for (int i = 0; i < 5; i++)
             {
                 kartPaneli.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
             }
+            kartPaneli.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             kartPaneli.Controls.Add(KartOlustur("Çalışan", Color.FromArgb(37, 99, 235), out _lblKartCalisan), 0, 0);
             kartPaneli.Controls.Add(KartOlustur("Toplam İş", Color.FromArgb(51, 65, 85), out _lblKartToplamIs), 1, 0);
@@ -208,16 +229,33 @@ namespace GorevTakip.Masaustu
             Panel kart = new Panel
             {
                 Dock = DockStyle.Fill,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 BackColor = Color.White,
                 Margin = new Padding(4),
                 BorderStyle = BorderStyle.FixedSingle
             };
 
+            TableLayoutPanel icDuzen = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 2,
+                RowCount = 2,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            icDuzen.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 6));
+            icDuzen.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            icDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            icDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+
             Panel serit = new Panel
             {
-                Dock = DockStyle.Left,
-                Width = 5,
-                BackColor = vurguRengi
+                Dock = DockStyle.Fill,
+                BackColor = vurguRengi,
+                Margin = new Padding(0)
             };
 
             Label lblBaslik = new Label
@@ -226,21 +264,24 @@ namespace GorevTakip.Masaustu
                 ForeColor = Color.FromArgb(100, 116, 139),
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(14, 10)
+                Margin = new Padding(10, 7, 10, 0)
             };
 
             degerEtiketi = new Label
             {
                 Text = "0",
                 ForeColor = vurguRengi,
-                Font = new Font("Segoe UI", 17F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 15F, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(12, 27)
+                Margin = new Padding(10, 0, 10, 7)
             };
 
-            kart.Controls.Add(lblBaslik);
-            kart.Controls.Add(degerEtiketi);
-            kart.Controls.Add(serit);
+            icDuzen.Controls.Add(serit, 0, 0);
+            icDuzen.SetRowSpan(serit, 2);
+            icDuzen.Controls.Add(lblBaslik, 1, 0);
+            icDuzen.Controls.Add(degerEtiketi, 1, 1);
+
+            kart.Controls.Add(icDuzen);
             return kart;
         }
 
@@ -263,34 +304,38 @@ namespace GorevTakip.Masaustu
                 RowCount = 3,
                 Padding = new Padding(0, 0, 8, 0)
             };
-            solDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            solDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             solDuzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            solDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
+            solDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             FlowLayoutPanel filtreCubugu = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
-                WrapContents = false,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = true,
                 BackColor = Color.FromArgb(248, 250, 252),
                 BorderStyle = BorderStyle.FixedSingle,
-                Padding = new Padding(6, 6, 6, 4),
-                Margin = new Padding(0, 0, 0, 4)
+                Padding = new Padding(6, 6, 6, 6),
+                Margin = new Padding(0, 0, 0, 6)
             };
 
             Label lblTurFiltre = new Label
             {
                 Text = "Tür:",
                 AutoSize = true,
-                Margin = new Padding(2, 5, 4, 0),
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(2, 6, 4, 4),
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(51, 65, 85)
             };
 
             _cmbFiltreTur = new ComboBox
             {
-                Width = 112,
+                Width = 116,
                 DropDownStyle = ComboBoxStyle.DropDownList,
-                Margin = new Padding(0, 1, 10, 0)
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 2, 12, 2)
             };
             _cmbFiltreTur.Items.AddRange(new object[] { "Tümü", "Görev", "Hata Kaydı", "Araştırma" });
             _cmbFiltreTur.SelectedIndex = 0;
@@ -299,16 +344,18 @@ namespace GorevTakip.Masaustu
             {
                 Text = "Durum:",
                 AutoSize = true,
-                Margin = new Padding(2, 5, 4, 0),
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(2, 6, 4, 4),
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(51, 65, 85)
             };
 
             _cmbFiltreDurum = new ComboBox
             {
-                Width = 118,
+                Width = 122,
                 DropDownStyle = ComboBoxStyle.DropDownList,
-                Margin = new Padding(0, 1, 10, 0)
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 2, 12, 2)
             };
             _cmbFiltreDurum.Items.AddRange(new object[] { "Tümü", "Yapilacak", "DevamEdiyor", "Tamamlandi", "Gecikenler" });
             _cmbFiltreDurum.SelectedIndex = 0;
@@ -319,14 +366,16 @@ namespace GorevTakip.Masaustu
             Button btnFiltreTemizle = new Button
             {
                 Text = "Temizle",
-                Width = 82,
-                Height = 26,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(10, 4, 10, 4),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.FromArgb(100, 116, 139),
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 Cursor = Cursors.Hand,
-                Margin = new Padding(0, 1, 12, 0)
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 2, 12, 2)
             };
             btnFiltreTemizle.FlatAppearance.BorderSize = 0;
             btnFiltreTemizle.Click += BtnFiltreTemizle_Click;
@@ -334,7 +383,8 @@ namespace GorevTakip.Masaustu
             _lblFiltreOzet = new Label
             {
                 AutoSize = true,
-                Margin = new Padding(0, 5, 0, 0),
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 6, 4, 4),
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(71, 85, 105),
                 Text = "Gösterilen: 0 / 0"
@@ -356,69 +406,113 @@ namespace GorevTakip.Masaustu
             _dgvIsler.Columns.Add("SonTarih", "Son Tarih");
             _dgvIsler.Columns.Add("Atanan", "Atanan");
             _dgvIsler.Columns.Add("Gecikme", "Gecikme");
-            _dgvIsler.Columns["Id"].Width = 48;
-            _dgvIsler.Columns["Tur"].Width = 86;
-            _dgvIsler.Columns["Baslik"].FillWeight = 26;
-            _dgvIsler.Columns["Detay"].FillWeight = 17;
-            _dgvIsler.Columns["Durum"].Width = 96;
-            _dgvIsler.Columns["SonTarih"].Width = 86;
-            _dgvIsler.Columns["Atanan"].Width = 115;
-            _dgvIsler.Columns["Gecikme"].Width = 76;
+
+            _dgvIsler.Columns["Id"].FillWeight = 5;
+            _dgvIsler.Columns["Id"].MinimumWidth = 36;
+            _dgvIsler.Columns["Tur"].FillWeight = 11;
+            _dgvIsler.Columns["Tur"].MinimumWidth = 74;
+            _dgvIsler.Columns["Baslik"].FillWeight = 29;
+            _dgvIsler.Columns["Baslik"].MinimumWidth = 120;
+            _dgvIsler.Columns["Detay"].FillWeight = 16;
+            _dgvIsler.Columns["Detay"].MinimumWidth = 90;
+            _dgvIsler.Columns["Durum"].FillWeight = 11;
+            _dgvIsler.Columns["Durum"].MinimumWidth = 82;
+            _dgvIsler.Columns["SonTarih"].FillWeight = 10;
+            _dgvIsler.Columns["SonTarih"].MinimumWidth = 74;
+            _dgvIsler.Columns["Atanan"].FillWeight = 11;
+            _dgvIsler.Columns["Atanan"].MinimumWidth = 88;
+            _dgvIsler.Columns["Gecikme"].FillWeight = 7;
+            _dgvIsler.Columns["Gecikme"].MinimumWidth = 54;
             _dgvIsler.SelectionChanged += DgvIsler_SelectionChanged;
 
             _lblSeciliIsOzet = new Label
             {
                 Dock = DockStyle.Fill,
+                AutoSize = true,
+                AutoEllipsis = true,
+                MinimumSize = new Size(0, 44),
                 BackColor = Color.FromArgb(248, 250, 252),
                 ForeColor = Color.FromArgb(51, 65, 85),
                 BorderStyle = BorderStyle.FixedSingle,
-                Padding = new Padding(8, 6, 8, 6),
+                Padding = new Padding(8, 8, 8, 8),
+                Margin = new Padding(0, 6, 0, 0),
                 Font = new Font("Segoe UI", 8.5F),
                 Text = "Detayını görmek için tablodan bir iş kalemi seçin."
+            };
+            solDuzen.SizeChanged += (s, e) =>
+            {
+                int genislik = solDuzen.ClientSize.Width - solDuzen.Padding.Horizontal - 4;
+                if (genislik > 100)
+                {
+                    _lblSeciliIsOzet.MaximumSize = new Size(genislik, 0);
+                }
             };
 
             solDuzen.Controls.Add(filtreCubugu, 0, 0);
             solDuzen.Controls.Add(_dgvIsler, 0, 1);
             solDuzen.Controls.Add(_lblSeciliIsOzet, 0, 2);
 
-            // Sağ taraf: Seçili İş İşlemleri + Yeni İş Kalemi Ekle
-            TableLayoutPanel sagDuzen = new TableLayoutPanel
+            // Sağ taraf: Kaydırılabilir panel içinde Seçili İş İşlemleri + Yeni İş Kalemi Ekle
+            Panel sagKaydirmaPaneli = new Panel
             {
                 Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 2
+                AutoScroll = true,
+                Padding = new Padding(4, 0, 6, 0)
             };
-            sagDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 152));
-            sagDuzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+            TableLayoutPanel sagDuzen = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = new Padding(0)
+            };
+            sagDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            sagDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             GroupBox grpIslemler = new GroupBox
             {
                 Text = "Seçili İş İşlemleri",
-                Dock = DockStyle.Fill,
-                Padding = new Padding(10)
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(10),
+                Margin = new Padding(0, 0, 0, 10)
             };
 
             TableLayoutPanel islemDuzen = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 1,
-                RowCount = 4
+                RowCount = 4,
+                Margin = new Padding(0)
             };
             islemDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            islemDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            islemDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-            islemDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+            islemDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            islemDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            islemDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             _cmbAtanacakCalisan = new ComboBox
             {
-                Dock = DockStyle.Fill,
-                DropDownStyle = ComboBoxStyle.DropDownList
+                Dock = DockStyle.Top,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Margin = new Padding(0, 2, 0, 8)
             };
 
             Button btnAta = ButonOlustur("Seçili İşi Ata", Color.FromArgb(37, 99, 235));
+            btnAta.Dock = DockStyle.Top;
+            btnAta.MinimumSize = new Size(0, 36);
+            btnAta.Margin = new Padding(0, 2, 0, 6);
             btnAta.Click += BtnAta_Click;
 
             Button btnTamamla = ButonOlustur("Seçili İşi Tamamla", Color.FromArgb(22, 163, 74));
+            btnTamamla.Dock = DockStyle.Top;
+            btnTamamla.MinimumSize = new Size(0, 36);
+            btnTamamla.Margin = new Padding(0, 0, 0, 2);
             btnTamamla.Click += BtnTamamla_Click;
 
             islemDuzen.Controls.Add(new Label { Text = "Atanacak Çalışan:", AutoSize = true, Margin = new Padding(0, 0, 0, 2) }, 0, 0);
@@ -430,65 +524,97 @@ namespace GorevTakip.Masaustu
             GroupBox grpYeniIs = new GroupBox
             {
                 Text = "Yeni İş Kalemi Ekle",
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(10),
-                Margin = new Padding(0, 8, 0, 0)
+                Margin = new Padding(0)
             };
 
             TableLayoutPanel yeniIsDuzen = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 1,
-                RowCount = 9
+                RowCount = 8,
+                Margin = new Padding(0)
             };
             for (int i = 0; i < 8; i++)
             {
                 yeniIsDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             }
-            yeniIsDuzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-            _cmbYeniIsTuru = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
+            _cmbYeniIsTuru = new ComboBox
+            {
+                Dock = DockStyle.Top,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Margin = new Padding(0, 2, 0, 6)
+            };
             _cmbYeniIsTuru.Items.AddRange(new object[] { "Görev", "Hata Kaydı", "Araştırma" });
             _cmbYeniIsTuru.SelectedIndex = 0;
             _cmbYeniIsTuru.SelectedIndexChanged += (s, e) => TurAlanlariniGuncelle();
 
-            _txtYeniIsBaslik = new TextBox { Dock = DockStyle.Fill };
-            _txtYeniIsAciklama = new TextBox { Dock = DockStyle.Fill, Multiline = true, Height = 54, ScrollBars = ScrollBars.Vertical };
+            _txtYeniIsBaslik = new TextBox { Dock = DockStyle.Top, Margin = new Padding(0, 2, 0, 6) };
+            _txtYeniIsAciklama = new TextBox
+            {
+                Dock = DockStyle.Top,
+                Multiline = true,
+                Height = 64,
+                ScrollBars = ScrollBars.Vertical,
+                Margin = new Padding(0, 2, 0, 6)
+            };
 
-            _lblOncelik = new Label { Text = "Öncelik (Teslim Süresi):", AutoSize = true, Margin = new Padding(0, 6, 0, 2) };
-            _cmbOncelik = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
+            _lblOncelik = new Label { Text = "Öncelik (Teslim Süresi):", AutoSize = true, Margin = new Padding(0, 4, 0, 2) };
+            _cmbOncelik = new ComboBox
+            {
+                Dock = DockStyle.Top,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Margin = new Padding(0, 0, 0, 8)
+            };
             _cmbOncelik.Items.AddRange(new object[] { "1 - Düşük (14 gün)", "2 - Orta (7 gün)", "3 - Yüksek (3 gün)" });
             _cmbOncelik.SelectedIndex = 1;
 
-            _chkKritik = new CheckBox { Text = "Kritik hata mı? (Kritikse 1 gün, değilse 3 gün)", AutoSize = true, Margin = new Padding(0, 8, 0, 4) };
+            _chkKritik = new CheckBox
+            {
+                Text = "Kritik hata mı? (Kritikse 1 gün, değilse 3 gün)",
+                AutoSize = true,
+                Margin = new Padding(0, 4, 0, 8)
+            };
 
-            _lblKonu = new Label { Text = "Araştırma Konusu:", AutoSize = true, Margin = new Padding(0, 6, 0, 2) };
-            _txtKonu = new TextBox { Dock = DockStyle.Fill };
+            _lblKonu = new Label { Text = "Araştırma Konusu:", AutoSize = true, Margin = new Padding(0, 4, 0, 2) };
+            _txtKonu = new TextBox { Dock = DockStyle.Top, Margin = new Padding(0, 0, 0, 8) };
 
-            Panel dinamikAlanPaneli = new Panel { Dock = DockStyle.Top, Height = 56, Margin = new Padding(0, 2, 0, 4) };
-            _lblOncelik.Location = new Point(0, 2);
-            _cmbOncelik.SetBounds(0, 22, 290, 26);
-            _cmbOncelik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            _chkKritik.Location = new Point(2, 16);
-            _lblKonu.Location = new Point(0, 2);
-            _txtKonu.SetBounds(0, 22, 290, 26);
-            _txtKonu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dinamikAlanPaneli.Controls.Add(_lblOncelik);
-            dinamikAlanPaneli.Controls.Add(_cmbOncelik);
-            dinamikAlanPaneli.Controls.Add(_chkKritik);
-            dinamikAlanPaneli.Controls.Add(_lblKonu);
-            dinamikAlanPaneli.Controls.Add(_txtKonu);
+            TableLayoutPanel dinamikAlanPaneli = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 1,
+                RowCount = 5,
+                Margin = new Padding(0)
+            };
+            for (int i = 0; i < 5; i++)
+            {
+                dinamikAlanPaneli.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            }
+            dinamikAlanPaneli.Controls.Add(_lblOncelik, 0, 0);
+            dinamikAlanPaneli.Controls.Add(_cmbOncelik, 0, 1);
+            dinamikAlanPaneli.Controls.Add(_chkKritik, 0, 2);
+            dinamikAlanPaneli.Controls.Add(_lblKonu, 0, 3);
+            dinamikAlanPaneli.Controls.Add(_txtKonu, 0, 4);
 
             Button btnYeniIsEkle = ButonOlustur("İş Kalemi Ekle", Color.FromArgb(15, 118, 110));
-            btnYeniIsEkle.Height = 36;
             btnYeniIsEkle.Dock = DockStyle.Top;
+            btnYeniIsEkle.MinimumSize = new Size(0, 38);
+            btnYeniIsEkle.Margin = new Padding(0, 4, 0, 2);
             btnYeniIsEkle.Click += BtnYeniIsEkle_Click;
 
             yeniIsDuzen.Controls.Add(new Label { Text = "Tür:", AutoSize = true, Margin = new Padding(0, 0, 0, 2) }, 0, 0);
             yeniIsDuzen.Controls.Add(_cmbYeniIsTuru, 0, 1);
-            yeniIsDuzen.Controls.Add(new Label { Text = "Başlık:", AutoSize = true, Margin = new Padding(0, 6, 0, 2) }, 0, 2);
+            yeniIsDuzen.Controls.Add(new Label { Text = "Başlık:", AutoSize = true, Margin = new Padding(0, 2, 0, 2) }, 0, 2);
             yeniIsDuzen.Controls.Add(_txtYeniIsBaslik, 0, 3);
-            yeniIsDuzen.Controls.Add(new Label { Text = "Açıklama:", AutoSize = true, Margin = new Padding(0, 6, 0, 2) }, 0, 4);
+            yeniIsDuzen.Controls.Add(new Label { Text = "Açıklama:", AutoSize = true, Margin = new Padding(0, 2, 0, 2) }, 0, 4);
             yeniIsDuzen.Controls.Add(_txtYeniIsAciklama, 0, 5);
             yeniIsDuzen.Controls.Add(dinamikAlanPaneli, 0, 6);
             yeniIsDuzen.Controls.Add(btnYeniIsEkle, 0, 7);
@@ -496,9 +622,10 @@ namespace GorevTakip.Masaustu
 
             sagDuzen.Controls.Add(grpIslemler, 0, 0);
             sagDuzen.Controls.Add(grpYeniIs, 0, 1);
+            sagKaydirmaPaneli.Controls.Add(sagDuzen);
 
             duzen.Controls.Add(solDuzen, 0, 0);
-            duzen.Controls.Add(sagDuzen, 1, 0);
+            duzen.Controls.Add(sagKaydirmaPaneli, 1, 0);
             return duzen;
         }
 
@@ -531,9 +658,16 @@ namespace GorevTakip.Masaustu
             _dgvCalisanlar.Columns.Add("Unvan", "Ünvan");
             _dgvCalisanlar.Columns.Add("ToplamIs", "Toplam İş");
             _dgvCalisanlar.Columns.Add("AktifIs", "Aktif İş (Limit: 5)");
-            _dgvCalisanlar.Columns["Id"].Width = 55;
-            _dgvCalisanlar.Columns["ToplamIs"].Width = 90;
-            _dgvCalisanlar.Columns["AktifIs"].Width = 120;
+            _dgvCalisanlar.Columns["Id"].FillWeight = 8;
+            _dgvCalisanlar.Columns["Id"].MinimumWidth = 46;
+            _dgvCalisanlar.Columns["AdSoyad"].FillWeight = 32;
+            _dgvCalisanlar.Columns["AdSoyad"].MinimumWidth = 140;
+            _dgvCalisanlar.Columns["Unvan"].FillWeight = 30;
+            _dgvCalisanlar.Columns["Unvan"].MinimumWidth = 135;
+            _dgvCalisanlar.Columns["ToplamIs"].FillWeight = 13;
+            _dgvCalisanlar.Columns["ToplamIs"].MinimumWidth = 80;
+            _dgvCalisanlar.Columns["AktifIs"].FillWeight = 17;
+            _dgvCalisanlar.Columns["AktifIs"].MinimumWidth = 115;
             _dgvCalisanlar.SelectionChanged += DgvCalisanlar_SelectionChanged;
 
             _dgvCalisanIsleri = TabloOlustur();
@@ -542,10 +676,16 @@ namespace GorevTakip.Masaustu
             _dgvCalisanIsleri.Columns.Add("Baslik", "Başlık");
             _dgvCalisanIsleri.Columns.Add("Durum", "Durum");
             _dgvCalisanIsleri.Columns.Add("SonTarih", "Son Tarih");
-            _dgvCalisanIsleri.Columns["Id"].Width = 55;
-            _dgvCalisanIsleri.Columns["Tur"].Width = 95;
-            _dgvCalisanIsleri.Columns["Durum"].Width = 105;
-            _dgvCalisanIsleri.Columns["SonTarih"].Width = 95;
+            _dgvCalisanIsleri.Columns["Id"].FillWeight = 8;
+            _dgvCalisanIsleri.Columns["Id"].MinimumWidth = 46;
+            _dgvCalisanIsleri.Columns["Tur"].FillWeight = 16;
+            _dgvCalisanIsleri.Columns["Tur"].MinimumWidth = 95;
+            _dgvCalisanIsleri.Columns["Baslik"].FillWeight = 44;
+            _dgvCalisanIsleri.Columns["Baslik"].MinimumWidth = 180;
+            _dgvCalisanIsleri.Columns["Durum"].FillWeight = 17;
+            _dgvCalisanIsleri.Columns["Durum"].MinimumWidth = 100;
+            _dgvCalisanIsleri.Columns["SonTarih"].FillWeight = 15;
+            _dgvCalisanIsleri.Columns["SonTarih"].MinimumWidth = 90;
 
             solDuzen.Controls.Add(new Label { Text = "Tüm Çalışanlar:", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), AutoSize = true, Margin = new Padding(0, 0, 0, 4) }, 0, 0);
             solDuzen.Controls.Add(_dgvCalisanlar, 0, 1);
@@ -556,36 +696,41 @@ namespace GorevTakip.Masaustu
             {
                 Text = "Yeni Çalışan Ekle",
                 Dock = DockStyle.Top,
-                Height = 200,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(12)
             };
 
             TableLayoutPanel formDuzen = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 1,
-                RowCount = 5
+                RowCount = 5,
+                Margin = new Padding(0)
             };
-            formDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            formDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            formDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            formDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            formDuzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            for (int i = 0; i < 5; i++)
+            {
+                formDuzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            }
 
-            _txtYeniCalisanAd = new TextBox { Dock = DockStyle.Fill };
-            _txtYeniCalisanUnvan = new TextBox { Dock = DockStyle.Fill };
+            _txtYeniCalisanAd = new TextBox { Dock = DockStyle.Top, Margin = new Padding(0, 2, 0, 8) };
+            _txtYeniCalisanUnvan = new TextBox { Dock = DockStyle.Top, Margin = new Padding(0, 2, 0, 10) };
 
             Button btnCalisanEkle = ButonOlustur("Çalışan Ekle", Color.FromArgb(37, 99, 235));
+            btnCalisanEkle.Dock = DockStyle.Top;
+            btnCalisanEkle.MinimumSize = new Size(0, 36);
             btnCalisanEkle.Click += BtnCalisanEkle_Click;
 
             formDuzen.Controls.Add(new Label { Text = "Ad Soyad:", AutoSize = true, Margin = new Padding(0, 0, 0, 2) }, 0, 0);
             formDuzen.Controls.Add(_txtYeniCalisanAd, 0, 1);
-            formDuzen.Controls.Add(new Label { Text = "Ünvan:", AutoSize = true, Margin = new Padding(0, 4, 0, 2) }, 0, 2);
+            formDuzen.Controls.Add(new Label { Text = "Ünvan:", AutoSize = true, Margin = new Padding(0, 2, 0, 2) }, 0, 2);
             formDuzen.Controls.Add(_txtYeniCalisanUnvan, 0, 3);
             formDuzen.Controls.Add(btnCalisanEkle, 0, 4);
             grpYeniCalisan.Controls.Add(formDuzen);
 
-            Panel sagPanel = new Panel { Dock = DockStyle.Fill };
+            Panel sagPanel = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(4, 0, 6, 0) };
             sagPanel.Controls.Add(grpYeniCalisan);
 
             duzen.Controls.Add(solDuzen, 0, 0);
@@ -601,15 +746,16 @@ namespace GorevTakip.Masaustu
                 ColumnCount = 1,
                 RowCount = 2
             };
-            duzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
+            duzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             duzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             _lblGecikenOzet = new Label
             {
                 Dock = DockStyle.Fill,
+                AutoSize = true,
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(185, 28, 28),
-                TextAlign = ContentAlignment.MiddleLeft
+                Margin = new Padding(0, 0, 0, 8)
             };
 
             _dgvGecikenler = TabloOlustur();
@@ -620,12 +766,20 @@ namespace GorevTakip.Masaustu
             _dgvGecikenler.Columns.Add("GecikenGun", "Geciken Gün");
             _dgvGecikenler.Columns.Add("Atanan", "Atanan Çalışan");
             _dgvGecikenler.Columns.Add("Durum", "Durum");
-            _dgvGecikenler.Columns["Id"].Width = 55;
-            _dgvGecikenler.Columns["Tur"].Width = 100;
-            _dgvGecikenler.Columns["SonTarih"].Width = 100;
-            _dgvGecikenler.Columns["GecikenGun"].Width = 100;
-            _dgvGecikenler.Columns["Atanan"].Width = 150;
-            _dgvGecikenler.Columns["Durum"].Width = 110;
+            _dgvGecikenler.Columns["Id"].FillWeight = 6;
+            _dgvGecikenler.Columns["Id"].MinimumWidth = 46;
+            _dgvGecikenler.Columns["Tur"].FillWeight = 12;
+            _dgvGecikenler.Columns["Tur"].MinimumWidth = 95;
+            _dgvGecikenler.Columns["Baslik"].FillWeight = 34;
+            _dgvGecikenler.Columns["Baslik"].MinimumWidth = 190;
+            _dgvGecikenler.Columns["SonTarih"].FillWeight = 11;
+            _dgvGecikenler.Columns["SonTarih"].MinimumWidth = 95;
+            _dgvGecikenler.Columns["GecikenGun"].FillWeight = 10;
+            _dgvGecikenler.Columns["GecikenGun"].MinimumWidth = 90;
+            _dgvGecikenler.Columns["Atanan"].FillWeight = 15;
+            _dgvGecikenler.Columns["Atanan"].MinimumWidth = 130;
+            _dgvGecikenler.Columns["Durum"].FillWeight = 12;
+            _dgvGecikenler.Columns["Durum"].MinimumWidth = 100;
 
             duzen.Controls.Add(_lblGecikenOzet, 0, 0);
             duzen.Controls.Add(_dgvGecikenler, 0, 1);
@@ -640,23 +794,27 @@ namespace GorevTakip.Masaustu
                 ColumnCount = 1,
                 RowCount = 3
             };
-            duzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
-            duzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));
+            duzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            duzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             duzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             TableLayoutPanel aramaCubugu = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 2,
-                RowCount = 1
+                RowCount = 1,
+                Margin = new Padding(0, 0, 0, 4)
             };
             aramaCubugu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            aramaCubugu.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120));
+            aramaCubugu.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
             _txtArama = new TextBox
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0, 6, 8, 6),
+                Anchor = AnchorStyles.Left | AnchorStyles.Right,
+                Margin = new Padding(0, 4, 8, 4),
                 PlaceholderText = "Ad, ünvan, başlık, açıklama veya araştırma konusu..."
             };
             _txtArama.KeyDown += (s, e) =>
@@ -669,7 +827,10 @@ namespace GorevTakip.Masaustu
             };
 
             Button btnAra = ButonOlustur("Ara", Color.FromArgb(37, 99, 235));
-            btnAra.Margin = new Padding(0, 4, 0, 4);
+            btnAra.MinimumSize = new Size(110, 32);
+            btnAra.Padding = new Padding(14, 5, 14, 5);
+            btnAra.Anchor = AnchorStyles.Right;
+            btnAra.Margin = new Padding(0, 2, 0, 2);
             btnAra.Click += (s, e) => AramaYap();
 
             aramaCubugu.Controls.Add(_txtArama, 0, 0);
@@ -678,15 +839,19 @@ namespace GorevTakip.Masaustu
             _lblAramaOzet = new Label
             {
                 Dock = DockStyle.Fill,
+                AutoSize = true,
                 ForeColor = Color.FromArgb(71, 85, 105),
-                TextAlign = ContentAlignment.MiddleLeft,
+                Margin = new Padding(0, 2, 0, 6),
                 Text = "Arama yapmak için metin girip Ara butonuna basın."
             };
 
             _dgvAramaSonuclari = TabloOlustur();
             _dgvAramaSonuclari.Columns.Add("KayitTuru", "Kayıt Türü");
             _dgvAramaSonuclari.Columns.Add("Bilgi", "Sonuç (ToString)");
-            _dgvAramaSonuclari.Columns["KayitTuru"].Width = 115;
+            _dgvAramaSonuclari.Columns["KayitTuru"].FillWeight = 14;
+            _dgvAramaSonuclari.Columns["KayitTuru"].MinimumWidth = 105;
+            _dgvAramaSonuclari.Columns["Bilgi"].FillWeight = 86;
+            _dgvAramaSonuclari.Columns["Bilgi"].MinimumWidth = 300;
 
             duzen.Controls.Add(aramaCubugu, 0, 0);
             duzen.Controls.Add(_lblAramaOzet, 0, 1);
@@ -706,6 +871,8 @@ namespace GorevTakip.Masaustu
                 MultiSelect = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize,
+                AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells,
                 BackgroundColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle,
                 RowHeadersVisible = false,
@@ -715,11 +882,11 @@ namespace GorevTakip.Masaustu
                     BackColor = Color.FromArgb(226, 232, 240),
                     ForeColor = Color.FromArgb(30, 41, 59),
                     Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                    Padding = new Padding(4)
+                    Padding = new Padding(5)
                 },
                 DefaultCellStyle = new DataGridViewCellStyle
                 {
-                    Padding = new Padding(3),
+                    Padding = new Padding(4),
                     SelectionBackColor = Color.FromArgb(219, 234, 254),
                     SelectionForeColor = Color.FromArgb(15, 23, 42)
                 }
@@ -731,7 +898,10 @@ namespace GorevTakip.Masaustu
             Button buton = new Button
             {
                 Text = metin,
-                Dock = DockStyle.Fill,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                MinimumSize = new Size(0, 34),
+                Padding = new Padding(10, 6, 10, 6),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = arkaPlan,
                 ForeColor = Color.White,
